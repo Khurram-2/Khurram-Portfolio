@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Syed Khurram Abbas | RCM Team Lead</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+<style>
+/* ----------------- GLOBAL ----------------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:radial-gradient(circle at top left,#0f172a,#020617);color:#fff;scroll-behavior:smooth;overflow-x:hidden;}
+.container{width:90%;max-width:1400px;margin:auto;}
+h2{text-align:center;margin-bottom:40px;color:#38bdf8;font-weight:700;letter-spacing:1px;}
+
+/* ----------------- NAVBAR ----------------- */
+.navbar{position:sticky;top:0;backdrop-filter:blur(20px);background:rgba(0,0,0,0.6);display:flex;justify-content:space-between;align-items:center;padding:15px 25px;border-radius:12px;margin-top:10px;z-index:1000;box-shadow:0 8px 30px rgba(0,0,0,0.5);}
+.logo{font-size:28px;font-weight:700;color:#fff;}
+.logo span{color:#38bdf8;}
+.nav-links{display:flex;list-style:none;gap:25px;}
+.nav-links a{text-decoration:none;color:#cbd5f5;position:relative;transition:.3s;font-weight:500;}
+.nav-links a::after{content:"";width:0;height:2px;background:#38bdf8;position:absolute;bottom:-5px;left:0;transition:.3s;}
+.nav-links a:hover::after{width:100%;}
+.menu-toggle{display:none;font-size:26px;cursor:pointer;}
+
+/* ----------------- HERO ----------------- */
+.hero{display:flex;align-items:center;justify-content:space-between;gap:60px;padding:160px 0 120px 0;flex-wrap:wrap;position:relative;overflow:hidden;}
+.hero #particles-js{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0;}
+.hero-text{flex:1;display:flex;flex-direction:column;gap:20px;position:relative;z-index:1;min-width:280px;padding-left:30px;transition:transform 0.3s;}
+.hero-text h1{font-size:52px;font-weight:700;background:linear-gradient(90deg,#38bdf8,#a78bfa);-webkit-background-clip:text;color:transparent;animation:glow 2s ease-in-out infinite alternate;}
+@keyframes glow{0%{text-shadow:0 0 5px #38bdf8,0 0 10px #a78bfa;}100%{text-shadow:0 0 20px #38bdf8,0 0 30px #a78bfa;}}
+.hero-text span{color:#38bdf8;}
+.hero-text p{font-size:22px;min-height:30px;opacity:0;animation:fadeInText 2s forwards;}
+@keyframes fadeInText{to{opacity:1;}}
+.hero-buttons{display:flex;gap:20px;margin-top:20px;flex-wrap:wrap;}
+.btn{padding:14px 28px;border-radius:50px;font-weight:600;border:none;cursor:pointer;transition:.3s;text-decoration:none;white-space:nowrap;}
+.btn-primary{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#000;}
+.btn-primary:hover{transform:scale(1.05) rotate(-1deg);box-shadow:0 0 20px #38bdf8;}
+.btn-outline{border:2px solid #38bdf8;background:transparent;color:#38bdf8;}
+.btn-outline:hover{background:#38bdf8;color:#000;}
+
+/* Hero Image */
+.hero-img{flex:1;display:flex;justify-content:center;align-items:center;perspective:1200px;transition:transform 0.3s;min-width:280px;}
+.hero-img img{width:280px;height:280px;border-radius:50%;border:4px solid #38bdf8;transition:.5s;transform-style:preserve-3d;}
+.hero-img img:hover{transform:scale(1.1) rotateY(15deg) rotateX(5deg);box-shadow:0 0 50px #38bdf8;}
+
+/* ----------------- SECTIONS ----------------- */
+section{padding:100px 0;position:relative;z-index:1;}
+.card{background:rgba(255,255,255,0.05);padding:30px;border-radius:15px;backdrop-filter:blur(15px);transition:.5s;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+.card:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 12px 35px rgba(56,189,248,0.4);}
+
+/* ----------------- STATS ----------------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:center;}
+.stat h3{font-size:36px;color:#38bdf8;transition:.5s;}
+.stat p{font-weight:500;}
+
+/* ----------------- PROJECTS ----------------- */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+.projects .card{cursor:pointer;transition:.4s;}
+.projects .card:hover{transform:scale(1.05) translateY(-5px);box-shadow:0 10px 30px rgba(56,189,248,0.5);}
+
+/* ----------------- WHATSAPP FLOATING BUTTON ----------------- */
+.whatsapp-btn{position:fixed;bottom:25px;right:25px;background:linear-gradient(135deg,#25D366,#1ebe5b);color:#fff;padding:16px 26px;border-radius:50px;font-weight:700;text-decoration:none;box-shadow:0 10px 35px rgba(0,0,0,0.4);display:flex;align-items:center;gap:12px;z-index:10000;transition:.3s;animation:pulse 1.8s infinite;}
+.whatsapp-btn:hover{transform:translateY(-5px) scale(1.05);box-shadow:0 15px 40px rgba(0,0,0,0.6);}
+@keyframes pulse{0%{transform:scale(1);}50%{transform:scale(1.08);}100%{transform:scale(1);}}
+
+/* ----------------- MODAL ----------------- */
+.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);justify-content:center;align-items:center;z-index:10000;animation:fadeIn 0.5s;}
+.modal-content{background:rgba(15,23,42,0.95);padding:30px;border-radius:20px;max-width:550px;text-align:center;position:relative;box-shadow:0 15px 50px rgba(0,0,0,0.7);transform:scale(0.8);transition:transform 0.4s;}
+.modal-content.show{transform:scale(1);}
+.close-modal{position:absolute;top:10px;right:15px;font-size:28px;cursor:pointer;color:#fff;}
+.modal-content h3{color:#38bdf8;margin-bottom:15px;}
+
+/* ----------------- NEON BACKGROUND SHAPES ----------------- */
+.neon-shape{position:absolute;width:80px;height:80px;border-radius:50%;background:rgba(56,189,248,0.2);box-shadow:0 0 20px #38bdf8,0 0 40px #a78bfa;animation:float 10s infinite;}
+@keyframes float{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-50px) rotate(180deg);}100%{transform:translateY(0) rotate(360deg);}}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media(max-width:1024px){.hero{gap:40px;padding:120px 0;}.hero-text h1{font-size:44px;}.hero-text p{font-size:20px;}.hero-buttons{justify-content:center;}}
+@media(max-width:768px){
+  .menu-toggle{display:block;}
+  .nav-links{
+    position:absolute;
+    top:70px;
+    right:-100%;
+    flex-direction:column;
+    background:#020617;
+    width:200px;
+    padding:20px;
+    transition:.3s;
+  }
+  .nav-links.active{right:0;}
+  .hero{flex-direction:column;text-align:center;}
+  .hero-text{padding-left:0;}
+  .hero-text h1{font-size:36px;}
+  .hero-img img{width:220px;height:220px;}
+  .hero-buttons{flex-direction:column;gap:12px;}
+
+  /* Mobile Menu Animation - Cinematic */
+  .nav-links li {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.5s ease;
+  }
+
+  .nav-links.active li {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .nav-links li:nth-child(1){transition-delay:0.1s;}
+  .nav-links li:nth-child(2){transition-delay:0.2s;}
+  .nav-links li:nth-child(3){transition-delay:0.3s;}
+  .nav-links li:nth-child(4){transition-delay:0.4s;}
+  .nav-links li:nth-child(5){transition-delay:0.5s;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- NAV -->
+<nav class="navbar">
+  <div class="logo">Khurram<span>.</span></div>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" data-aos="fade-up">
+  <div id="particles-js"></div>
+  <div class="neon-shape" style="top:30px;left:10%;width:100px;height:100px;"></div>
+  <div class="neon-shape" style="top:150px;right:15%;width:60px;height:60px;"></div>
+  <div class="hero-text" data-aos="fade-right">
+    <h1>Hi, I'm <span>Syed Khurram Abbas</span></h1>
+    <p><span id="typed-text"></span></p>
+    <div class="hero-buttons">
+      <a href="mailto:imkhurraam@gmail.com?subject=Hiring%20Inquiry" class="btn btn-primary">Hire Me</a>
+      <a href="Resume.pdf" class="btn btn-outline" download>Download CV</a>
+    </div>
+  </div>
+  <div class="hero-img" data-aos="fade-left">
+    <img src="image.jpg" alt="Profile Image">
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" data-aos="fade-up">
+  <div class="card stat"><h3 id="years">0</h3><p>Years Experience</p></div>
+  <div class="card stat"><h3 id="claims">0</h3><p>Claims Processed</p></div>
+  <div class="card stat"><h3 id="rate">0%</h3><p>Clean Claim Rate</p></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" data-aos="fade-up">
+  <h2>About Me</h2>
+  <div class="card" data-aos="fade-up" data-aos-delay="200">
+    <p>Experienced RCM Team Lead specializing in billing optimization and denial management for international clients.</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" data-aos="fade-up">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="card" data-project="1" data-aos="fade-up" data-aos-delay="100">Reduced claim denial rate by 98%</div>
+    <div class="card" data-project="2" data-aos="fade-up" data-aos-delay="200">Improved billing efficiency by 90%</div>
+    <div class="card" data-project="3" data-aos="fade-up" data-aos-delay="300">Managed team of 1000+ billers</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" data-aos="fade-up">
+  <h2>Contact</h2>
+  <div class="card" data-aos="fade-up" data-aos-delay="150">
+    <p>📞 +92 316 0269594</p>
+    <p>📧 imkhurraam@gmail.com</p>
+  </div>
+</section>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/923160269594" target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+
+<!-- Project Modal -->
+<div class="modal" id="projectModal">
+  <div class="modal-content" id="modalContent">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle">Project Title</h3>
+    <p id="modalDesc">Project details here...</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ duration:1200, once:true, easing:'ease-in-out' });
+const navLinks = document.getElementById("navLinks");
+const menuToggle = document.querySelector(".menu-toggle");
+
+// Open mobile menu
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+/* Typing Animation */
+const typedText = ["RCM Team Lead","Medical Billing Expert","Revenue Optimization Specialist"];
+let i=0,j=0;
+function typeWriter(){
+  if(i<typedText.length){
+    let txt = typedText[i];
+    if(j<txt.length){
+      document.getElementById("typed-text").innerHTML+=txt[j];
+      j++;
+      setTimeout(typeWriter,80);
+    } else { setTimeout(()=>{document.getElementById("typed-text").innerHTML="";j=0;i=(i+1)%typedText.length;typeWriter();},1500);}
+  }
+}
+typeWriter();
+
+/* Count-up Stats */
+function countUp(id,target,suffix=""){let el=document.getElementById(id),count=0;let interval=setInterval(()=>{if(count>=target){clearInterval(interval);return;}count++;el.innerText=count+suffix;},20);}
+const statsObserver = new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){countUp("years",5,"+");countUp("claims",1000,"+");countUp("rate",95,"%");statsObserver.disconnect();}})},{threshold:0.5});
+statsObserver.observe(document.querySelector('.stats'));
+
+/* Projects Modal */
+const modal = document.getElementById("projectModal");
+const modalContent = document.getElementById("modalContent");
+const modalTitle = document.getElementById("modalTitle");
+const modalDesc = document.getElementById("modalDesc");
+document.querySelectorAll('.projects .card').forEach(card=>{
+  card.addEventListener('click',()=>{openModal(card.dataset.project);});
+});
+function openModal(id){
+  if(id=="1"){modalTitle.innerText="Reduced claim denial rate by 98%";modalDesc.innerText="Implemented detailed claim review processes to reduce rejections and improve efficiency.";}
+  else if(id=="2"){modalTitle.innerText="Improved billing efficiency by 90%";modalDesc.innerText="Streamlined workflow, automated repetitive tasks and improved team coordination.";}
+  else if(id=="3"){modalTitle.innerText="Managed team of 10+ billers";modalDesc.innerText="Supervised team, trained members and optimized billing process for faster turnaround.";}
+  modal.style.display="flex";
+  setTimeout(()=>{modalContent.classList.add("show");},50);
+}
+function closeModal(){modalContent.classList.remove("show");setTimeout(()=>{modal.style.display="none";},300);}
+window.onclick=function(event){if(event.target==modal){closeModal();}}
+
+/* Particles.js */
+particlesJS("particles-js",{
+  "particles":{"number":{"value":60,"density":{"enable":true,"value_area":800}},"color":{"value":"#38bdf8"},"shape":{"type":"circle"},"opacity":{"value":0.4},"size":{"value":3.5},"line_linked":{"enable":true,"distance":180,"color":"#38bdf8","opacity":0.2,"width":1},"move":{"enable":true,"speed":2.5}},
+  "interactivity":{"detect_on":"canvas","events":{"onhover":{"enable":true,"mode":"repulse"}},"modes":{"repulse":{"distance":120}}}
+});
+
+/* Parallax Hero Image & Text */
+window.addEventListener('scroll',()=>{
+  let scrollY = window.scrollY;
+  document.querySelector('.hero-img').style.transform = `translateY(${scrollY*0.15}px)`;
+  document.querySelector('.hero-text').style.transform = `translateY(${scrollY*0.05}px)`;
+});
+</script>
+</body>
+</html>
